@@ -1,6 +1,12 @@
 export const WHATSAPP_NUMBER = "5219996500077";
 export const PHONE_DISPLAY = "+52 999 650 0077";
 
+/** Página de OSTECH Desarrolladora (botón de la sección OSTECH). Vacío = se usa WhatsApp. */
+export const OSTECH_URL = "https://www.ostechdesarrolladora.com/";
+
+/** Ficha de OX Residencial en Google Maps (mismo lugar del mapa embebido). */
+export const MAPS_URL = "https://maps.google.com/?cid=8333738827426093488";
+
 export const DEFAULT_MESSAGE =
   "Hola, me gustaría recibir información sobre OX Residencial y agendar una visita.";
 
@@ -36,7 +42,8 @@ export function leadMessage({ name, phone, email, city, intent }: LeadData): str
   ];
   if (email?.trim()) lines.push(`*Correo:* ${email.trim()}`);
   if (city?.trim()) lines.push(`*Ciudad de origen:* ${city.trim()}`);
-  if (intent?.trim()) lines.push(`*Busco para:* ${intent.trim()}`);
+  const i = intent?.trim();
+  if (i) lines.push(i === "Soy asesor inmobiliario" ? `*Perfil:* ${i}` : `*Busco para:* ${i}`);
   return lines.join("\n");
 }
 

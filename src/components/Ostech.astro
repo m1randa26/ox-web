@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import Reveal from "./Reveal.astro";
 import Eyebrow from "./Eyebrow.astro";
 import Button from "./Button.astro";
-import { waLink, OSTECH_MESSAGE } from "../lib/whatsapp";
+import { waLink, OSTECH_MESSAGE, OSTECH_URL } from "../lib/whatsapp";
 import lateral1 from "../assets/renders/lateral-1.webp";
 
 import ShieldCheck from "@lucide/astro/icons/shield-check";
@@ -75,7 +75,7 @@ const values = [
           }
         </ul>
 
-        <Button href={waLink({ context: OSTECH_MESSAGE })} variant="light" class="mt-9">
+        <Button href={OSTECH_URL || waLink({ context: OSTECH_MESSAGE })} variant="light" class="mt-9">
           Conoce el respaldo de OSTECH Desarrolladora
         </Button>
       </Reveal>

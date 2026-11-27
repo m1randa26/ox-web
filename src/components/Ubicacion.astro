@@ -2,20 +2,19 @@
 import SectionHeading from "./SectionHeading.astro";
 import Reveal from "./Reveal.astro";
 import Button from "./Button.astro";
-import { waLink } from "../lib/whatsapp";
+import { waLink, MAPS_URL } from "../lib/whatsapp";
 
 import ShoppingBag from "@lucide/astro/icons/shopping-bag";
 import Route from "@lucide/astro/icons/route";
 import Building from "@lucide/astro/icons/building";
-import TrendingUp from "@lucide/astro/icons/trending-up";
-import Leaf from "@lucide/astro/icons/leaf";
+import Clock from "@lucide/astro/icons/clock";
+import ExternalLink from "@lucide/astro/icons/external-link";
 
 const points = [
-  { icon: ShoppingBag, label: "Cercanía con servicios y comercios" },
-  { icon: Route, label: "Conectividad hacia las principales vialidades" },
-  { icon: Building, label: "Entorno residencial en crecimiento" },
-  { icon: TrendingUp, label: "Alta demanda y plusvalía" },
-  { icon: Leaf, label: "Calidad de vida y tranquilidad" },
+  { icon: ShoppingBag, label: "Comercios y servicios en el norte de Mérida" },
+  { icon: Route, label: "Conexión con las vialidades de Dzityá" },
+  { icon: Building, label: "Entorno residencial" },
+  { icon: Clock, label: "A 4 minutos del Periférico" },
 ];
 
 const mapSrc =
@@ -28,8 +27,8 @@ const mapSrc =
       <div>
         <SectionHeading
           eyebrow="Ubicación · Zona Norte de Mérida"
-          title="Vive en la Zona Norte de Mérida."
-          intro="Dzityá, una de las zonas con mayor crecimiento, plusvalía y proyección residencial del norte de Mérida."
+          title="Al norte de Mérida, en Dzityá"
+          intro="Ubica OX Residencial en el mapa y revisa cómo llegar desde los lugares que visitas con frecuencia."
         />
         <Reveal delay={0.1}>
           <ul class="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -44,23 +43,29 @@ const mapSrc =
               ))
             }
           </ul>
-          <p class="mt-8 font-display text-lg font-light leading-snug text-carbon/85">
-            La ubicación de una casa también define gran parte de su valor futuro.
-          </p>
-          <Button href={waLink()} class="mt-7">Agenda una visita y conoce OX</Button>
+          <Button href={waLink()} class="mt-9">Visita OX</Button>
         </Reveal>
       </div>
 
       <Reveal delay={0.1}>
         <div class="map-frame relative overflow-hidden rounded-2xl border border-greige/40 shadow-xl shadow-grafito/10">
           <iframe
-            title="Ubicación de OX Tres Residencias Privadas, Dzityá, Mérida"
+            title="Ubicación de OX Residencial, Dzityá, Mérida"
             src={mapSrc}
             loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin"
             class="map-tint block h-[420px] w-full lg:h-[520px]"
             allowfullscreen></iframe>
         </div>
+        <a
+          href={MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group mt-4 inline-flex items-center gap-2 text-sm font-medium text-verde underline-offset-4 hover:underline"
+        >
+          Abrir ubicación en Google Maps
+          <ExternalLink size={15} class="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+        </a>
       </Reveal>
     </div>
   </div>

@@ -24,7 +24,7 @@ export const POST: APIRoute = async ({ request }) => {
     phone: str(data.phone, 40),
     email: str(data.email),
     city: str(data.city),
-    intent: ["Vivir", "Invertir"].includes(str(data.intent)) ? str(data.intent) : "",
+    intent: ["Vivir", "Invertir", "Soy asesor inmobiliario"].includes(str(data.intent)) ? str(data.intent) : "",
     createdAt: new Date().toISOString(),
     source: "oxresidencial.com",
   };

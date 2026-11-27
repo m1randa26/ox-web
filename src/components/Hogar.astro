@@ -19,10 +19,17 @@ import Check from "@lucide/astro/icons/check";
 const specs = [
   { icon: Ruler, value: "281.40 m²", label: "Construcción" },
   { icon: Maximize, value: "8 × 30 m", label: "Terreno" },
-  { icon: BedDouble, value: "3 recámaras", label: "Amplias y confortables" },
+  { icon: BedDouble, value: "3 recámaras", label: "Una en planta baja" },
   { icon: Briefcase, value: "Home office", label: "Espacio para trabajar" },
   { icon: WavesHorizontal, value: "Alberca", label: "Privada" },
   { icon: Car, value: "2 autos", label: "Cochera techada" },
+];
+const fichaCols = [
+  { label: "Residencia", value: "Ficha de referencia OX" },
+  { label: "Precio anunciado", value: "Desde $4.4 millones MXN" },
+  { label: "Terreno", value: "240 m² (8 × 30 m)" },
+  { label: "Construcción", value: "281.4 m²" },
+  { label: "Disponibilidad y entrega", value: "Consulta por unidad" },
 ];
 const amenities = ["Cocina integral", "Jardín", "Paneles solares", "Diseño contemporáneo", "Sistema Smart Home"];
 ---
@@ -31,8 +38,8 @@ const amenities = ["Cocina integral", "Jardín", "Paneles solares", "Diseño con
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
     <SectionHeading
       eyebrow="Conoce tu nuevo hogar"
-      title="Espacios diseñados para la vida que quieres construir."
-      intro="Cada detalle de OX fue concebido para responder a las necesidades de la vida actual: compartir en familia, trabajar desde casa, descansar, disfrutar y crecer."
+      title="Una casa de 3 recámaras con alberca privada"
+      intro="Conoce la distribución de OX Residencial en Dzityá. Cada casa cuenta con 281.4 m² de construcción, cochera techada para dos autos y una recámara completa en planta baja."
     />
 
     <Reveal class="mt-14">
@@ -41,6 +48,7 @@ const amenities = ["Cocina integral", "Jardín", "Paneles solares", "Diseño con
 
     <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-10">
       <Reveal class="lg:col-span-2">
+        <h3 class="mb-4 font-display text-lg font-semibold text-grafito">Características de la residencia</h3>
         <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
           {
             specs.map(({ icon: Icon, value, label }) => (
@@ -57,6 +65,7 @@ const amenities = ["Cocina integral", "Jardín", "Paneles solares", "Diseño con
       </Reveal>
 
       <Reveal delay={0.15} class="flex flex-col">
+        <h3 class="mb-4 font-display text-lg font-semibold text-grafito">Equipamiento y espacios</h3>
         <ul class="grid grid-cols-1 gap-3">
           {
             amenities.map((a) => (
@@ -70,7 +79,7 @@ const amenities = ["Cocina integral", "Jardín", "Paneles solares", "Diseño con
           }
         </ul>
         <div class="mt-auto pt-6">
-          <Button href={waLink()} class="w-full sm:w-auto lg:w-full">Agenda una visita y conoce OX</Button>
+          <Button href={waLink()} class="w-full sm:w-auto lg:w-full">Visita OX</Button>
         </div>
       </Reveal>
     </div>
@@ -79,17 +88,52 @@ const amenities = ["Cocina integral", "Jardín", "Paneles solares", "Diseño con
       <div class="mx-auto max-w-2xl text-center">
         <Eyebrow size="xs" center>Distribución</Eyebrow>
         <h3 class="mt-4 font-display text-2xl font-semibold leading-tight tracking-display text-grafito sm:text-3xl">
-          Conoce la distribución de tu residencia.
+          Así se distribuyen los dos niveles
         </h3>
         <p class="mt-4 text-base leading-relaxed text-carbon/75">
-          Dos niveles pensados para la vida actual: convivencia y servicios en planta baja, descanso y privacidad en planta
-          alta.
+          En planta baja están la sala, el comedor, la cocina, una recámara con baño, la terraza y la alberca. Arriba están
+          las otras dos recámaras y la sala de TV.
         </p>
       </div>
       <FloorPlan />
       <p class="mt-4 text-center text-sm text-carbon/60">
-        Planta baja y planta alta · 281.40 m² de construcción · Toca para ampliar y hacer zoom
+        Plano arquitectónico · 281.4 m² de construcción · Toca para ampliar
       </p>
+    </Reveal>
+
+    <!-- Precio y disponibilidad (datos comerciales: validar con OSTECH antes de publicar) -->
+    <Reveal class="mt-20">
+      <div class="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-greige/40 bg-white/60 shadow-sm">
+        <div class="flex flex-col gap-3 p-6 sm:p-10 sm:pb-8">
+          <h3 class="font-display text-2xl font-semibold leading-tight tracking-display text-grafito sm:text-3xl">
+            Precio y disponibilidad
+          </h3>
+          <p class="max-w-2xl text-base leading-relaxed text-carbon/75">
+            Precio anunciado por OX desde $4.4 millones MXN. Consulta el precio y la fecha de entrega de la residencia que te
+            interesa.
+          </p>
+        </div>
+        <div class="overflow-x-auto border-t border-greige/40" tabindex="0" role="region" aria-label="Ficha de precio y disponibilidad">
+          <table class="w-full min-w-[640px] text-left text-sm">
+            <thead class="bg-verde text-marfil">
+              <tr>
+                {fichaCols.map((c) => <th scope="col" class="whitespace-nowrap px-6 py-3.5 font-medium">{c.label}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                {
+                  fichaCols.map((c, i) => (
+                    <td class:list={["whitespace-nowrap px-6 py-5 text-carbon/85", i === 1 && "font-display text-base font-semibold text-grafito"]}>
+                      {c.value}
+                    </td>
+                  ))
+                }
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </Reveal>
   </div>
 </section>

@@ -276,6 +276,63 @@ body {
     background: linear-gradient(0deg, rgb(28 28 28 / 0.9) 0%, rgb(28 28 28 / 0.6) 45%, rgb(28 28 28 / 0.25) 100%);
   }
 }
+/* Video del hero (v2.3): pantalla completa, disimulando una fuente vertical de baja resolución.
+   - Corrección de color para darle cuerpo; en escritorio (donde se amplía ~2×) un
+     suavizado mínimo para que los bloques de compresión no se marquen.
+   - .hero-tint: velo grafito/verde de marca + viñeta que oscurece bordes. */
+.hero-video-el {
+  filter: contrast(1.06) saturate(1.06) brightness(0.96);
+}
+@media (min-width: 1024px) {
+  .hero-video-el {
+    filter: blur(0.7px) contrast(1.1) saturate(1.04) brightness(0.92);
+    transform-origin: 50% 45%;
+  }
+}
+.hero-tint {
+  background:
+    radial-gradient(ellipse 120% 90% at 60% 45%, transparent 35%, rgb(18 30 27 / 0.55) 100%),
+    linear-gradient(0deg, color-mix(in oklab, var(--verde) 22%, transparent), color-mix(in oklab, var(--grafito) 18%, transparent));
+}
+@media (min-width: 1024px) {
+  .hero-tint {
+    background:
+      radial-gradient(ellipse 110% 85% at 62% 45%, transparent 30%, rgb(18 30 27 / 0.62) 100%),
+      linear-gradient(0deg, color-mix(in oklab, var(--verde) 28%, transparent), color-mix(in oklab, var(--grafito) 24%, transparent));
+  }
+}
+
+/* Grano de película: textura de ruido fina que disimula bloques de compresión
+   y le da un acabado cinematográfico. */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+}
+@media (min-width: 1024px) {
+  .film-grain {
+    opacity: 0.22;
+  }
+}
+.film-grain {
+  animation: grain-shift 0.9s steps(3) infinite;
+}
+@keyframes grain-shift {
+  0% {
+    background-position: 0 0;
+  }
+  33% {
+    background-position: -40px 25px;
+  }
+  66% {
+    background-position: 30px -35px;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
 .hero-text-shadow {
   text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
 }
@@ -434,6 +491,7 @@ dialog.ox-dialog::backdrop {
     animation: none;
   }
   .hero-media,
+  .film-grain,
   .scroll-cue-dot,
   .wa-pulse {
     animation: none;
