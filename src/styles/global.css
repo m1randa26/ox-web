@@ -421,6 +421,19 @@ body {
   filter: none;
 }
 
+/* Botón de play del video comercial: anillo que respira */
+@keyframes play-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--marfil) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 22px color-mix(in oklab, var(--marfil) 0%, transparent);
+  }
+}
+.play-ring {
+  animation: play-ring 2.2s ease-out infinite;
+}
+
 /* Pulso discreto del botón de WhatsApp (3 veces y se detiene) */
 @keyframes wa-ring {
   0% {
@@ -492,6 +505,7 @@ dialog.ox-dialog::backdrop {
   }
   .hero-media,
   .film-grain,
+  .play-ring,
   .scroll-cue-dot,
   .wa-pulse {
     animation: none;

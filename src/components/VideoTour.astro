@@ -1,0 +1,118 @@
+---
+import { getImage } from "astro:assets";
+import Play from "@lucide/astro/icons/play";
+import RotateCcw from "@lucide/astro/icons/rotate-ccw";
+import Reveal from "./Reveal.astro";
+import Eyebrow from "./Eyebrow.astro";
+import poster from "../assets/media/video-comercial-poster.webp";
+
+// Video vertical 720×1280 (70 s, con audio). La tarjeta nunca supera ~360 px de ancho,
+// así que se muestra a su resolución nativa o menor y se ve nítido.
+const posterImg = await getImage({ src: poster, width: 720, format: "webp" });
+const highlights = ["281 m² de construcción", "3 recámaras", "Alberca privada", "Respaldo de OSTECH"];
+---
+
+<Reveal class="mt-20">
+  <div class="relative overflow-hidden rounded-3xl bg-verde text-marfil shadow-xl shadow-grafito/10">
+    <div
+      class="pointer-events-none absolute inset-0 opacity-[0.06]"
+      style="background-image:radial-gradient(circle at 1px 1px, var(--oro-300) 1px, transparent 0);background-size:28px 28px"
+    >
+    </div>
+    <div class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-oro/10 blur-3xl"></div>
+
+    <div class="relative grid items-center gap-12 p-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:gap-16 lg:p-14">
+      <div class="max-w-xl">
+        <Eyebrow size="xs" tone="oro-300">Video</Eyebrow>
+        <h3 class="mt-4 font-display text-3xl font-semibold leading-tight tracking-display sm:text-4xl">
+          Conoce OX Residencial en video
+        </h3>
+        <p class="mt-5 text-base leading-relaxed text-marfil/75 sm:text-lg">
+          Recorre la fachada, los interiores y el entorno de la residencia en Dzityá en poco más de un minuto.
+        </p>
+
+        <ul class="mt-7 flex flex-wrap gap-2">
+          {
+            highlights.map((h) => (
+              <li class="rounded-full border border-marfil/15 bg-marfil/5 px-3.5 py-1.5 text-xs font-medium text-marfil/85">
+                {h}
+              </li>
+            ))
+          }
+        </ul>
+
+      </div>
+
+      <div class="video-tour relative mx-auto w-full max-w-[320px] sm:max-w-[340px] lg:w-[340px]">
+        <div
+          class="relative aspect-[9/16] overflow-hidden rounded-[1.75rem] bg-grafito shadow-2xl shadow-black/40 outline outline-1 outline-offset-[10px] outline-oro-300/50"
+        >
+          <video
+            class="h-full w-full object-cover"
+            poster={posterImg.src}
+            preload="none"
+            playsinline
+            aria-label="Video comercial de OX Residencial"
+          >
+            <source src="/media/video-ox-comercial.mp4" type="video/mp4" />
+          </video>
+
+          <button
+            type="button"
+            data-video-play
+            aria-label="Reproducir video de OX Residencial"
+            class="group absolute inset-0 flex items-center justify-center bg-gradient-to-b from-grafito/35 via-transparent to-grafito/25 transition-colors duration-300 hover:bg-grafito/10"
+          >
+            <span class="play-ring relative flex h-20 w-20 items-center justify-center rounded-full bg-marfil text-verde shadow-xl transition-transform duration-300 group-hover:scale-105">
+              <Play size={28} class="icon-play ml-1 fill-current" aria-hidden="true" />
+              <RotateCcw size={26} class="icon-replay hidden" aria-hidden="true" />
+            </span>
+            <span
+              data-play-label
+              class="absolute left-4 top-4 rounded-full border border-marfil/20 bg-grafito/45 px-3.5 py-1.5 text-xs font-medium text-marfil backdrop-blur-md"
+            >
+              Ver video
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</Reveal>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".video-tour").forEach((root) => {
+    const video = root.querySelector("video")!;
+    const overlay = root.querySelector<HTMLButtonElement>("[data-video-play]")!;
+    const label = root.querySelector<HTMLElement>("[data-play-label]")!;
+
+    const showOverlay = (replay: boolean) => {
+      overlay.hidden = false;
+      video.controls = false;
+      overlay.querySelector(".icon-play")!.classList.toggle("hidden", replay);
+      overlay.querySelector(".icon-replay")!.classList.toggle("hidden", !replay);
+      label.textContent = replay ? "Ver de nuevo" : "Ver video";
+      overlay.setAttribute("aria-label", replay ? "Ver de nuevo el video de OX Residencial" : "Reproducir video de OX Residencial");
+    };
+
+    overlay.addEventListener("click", () => {
+      overlay.hidden = true;
+      video.controls = true;
+      if (video.ended) video.currentTime = 0;
+      video.play().catch(() => showOverlay(false));
+      video.focus({ preventScroll: true });
+    });
+
+    video.addEventListener("ended", () => showOverlay(true));
+
+    // Si el visitante se desplaza y el video sale de pantalla, se pausa.
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting && !video.paused) video.pause();
+        },
+        { threshold: 0.25 },
+      ).observe(video);
+    }
+  });
+</script>
