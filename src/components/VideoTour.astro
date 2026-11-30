@@ -2,6 +2,7 @@
 import { getImage } from "astro:assets";
 import Play from "@lucide/astro/icons/play";
 import RotateCcw from "@lucide/astro/icons/rotate-ccw";
+import Download from "@lucide/astro/icons/download";
 import Reveal from "./Reveal.astro";
 import Eyebrow from "./Eyebrow.astro";
 import poster from "../assets/media/video-comercial-poster.webp";
@@ -41,6 +42,19 @@ const highlights = ["281 m² de construcción", "3 recámaras", "Alberca privada
           }
         </ul>
 
+        <a
+          href="/media/video-ox-comercial.mp4"
+          download="Video-OX-Residencial.mp4"
+          class="group mt-8 inline-flex items-center gap-3 text-sm font-medium text-marfil/90 transition-colors hover:text-marfil"
+        >
+          <span class="flex h-10 w-10 items-center justify-center rounded-full border border-oro-300/50 text-oro-300 transition-colors group-hover:border-oro-300 group-hover:bg-oro-300 group-hover:text-verde">
+            <Download size={17} aria-hidden="true" />
+          </span>
+          <span class="flex flex-col leading-tight">
+            <span class="underline decoration-marfil/30 underline-offset-4 group-hover:decoration-marfil">Descargar video</span>
+            <span class="mt-1 text-xs font-normal text-marfil/50">MP4 · 15 MB</span>
+          </span>
+        </a>
       </div>
 
       <div class="video-tour relative mx-auto w-full max-w-[320px] sm:max-w-[340px] lg:w-[340px]">
