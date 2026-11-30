@@ -117,18 +117,47 @@ const amenities = ["Cocina integral", "Jardín", "Paneles solares", "Diseño con
             interesa.
           </p>
         </div>
-        <div class="overflow-x-auto border-t border-greige/40" tabindex="0" role="region" aria-label="Ficha de precio y disponibilidad">
-          <table class="w-full min-w-[640px] text-left text-sm">
+        <!-- Móvil y tableta: lista vertical (sin desplazamiento horizontal) -->
+        <dl class="divide-y divide-greige/30 border-t border-greige/40 lg:hidden">
+          {
+            fichaCols.map((c, i) => (
+              <div class:list={["flex flex-col gap-1.5 px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6", i === 1 && "bg-verde/5"]}>
+                <dt class="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-carbon/55">{c.label}</dt>
+                <dd class:list={["text-[0.95rem] text-carbon/85 sm:text-right", i === 1 && "font-display text-lg font-semibold text-grafito"]}>
+                  {c.download ? (
+                    <a
+                      href={c.download}
+                      download="Ficha-tecnica-OX-Residencial.png"
+                      class="-my-1.5 inline-flex min-h-[44px] items-center gap-2 font-medium text-verde underline decoration-verde/30 underline-offset-4"
+                    >
+                      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-verde/10">
+                        <Download size={14} aria-hidden="true" />
+                      </span>
+                      {c.value}
+                      <span class="sr-only">(descargar imagen PNG)</span>
+                    </a>
+                  ) : (
+                    c.value
+                  )}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <!-- Escritorio: tabla -->
+        <div class="hidden overflow-x-auto border-t border-greige/40 lg:block" role="region" aria-label="Ficha de precio y disponibilidad">
+          <table class="w-full text-left text-sm">
             <thead class="bg-verde text-marfil">
               <tr>
-                {fichaCols.map((c) => <th scope="col" class="whitespace-nowrap px-6 py-3.5 font-medium">{c.label}</th>)}
+                {fichaCols.map((c) => <th scope="col" class="px-5 py-3.5 font-medium xl:px-6">{c.label}</th>)}
               </tr>
             </thead>
             <tbody>
               <tr>
                 {
                   fichaCols.map((c, i) => (
-                    <td class:list={["whitespace-nowrap px-6 py-5 text-carbon/85", i === 1 && "font-display text-base font-semibold text-grafito"]}>
+                    <td class:list={["whitespace-nowrap px-5 py-5 text-carbon/85 xl:px-6", i === 1 && "font-display text-base font-semibold text-grafito"]}>
                       {c.download ? (
                         <a
                           href={c.download}
