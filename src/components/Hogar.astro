@@ -16,6 +16,7 @@ import Briefcase from "@lucide/astro/icons/briefcase";
 import WavesHorizontal from "@lucide/astro/icons/waves-horizontal";
 import Car from "@lucide/astro/icons/car";
 import Check from "@lucide/astro/icons/check";
+import Download from "@lucide/astro/icons/download";
 
 const specs = [
   { icon: Ruler, value: "281.40 m²", label: "Construcción" },
@@ -26,7 +27,7 @@ const specs = [
   { icon: Car, value: "2 autos", label: "Cochera techada" },
 ];
 const fichaCols = [
-  { label: "Residencia", value: "Ficha de referencia OX" },
+  { label: "Residencia", value: "Ficha de referencia OX", download: "/descargas/ficha-tecnica.png" },
   { label: "Precio anunciado", value: "Desde $4.4 millones MXN" },
   { label: "Terreno", value: "240 m² (8 × 30 m)" },
   { label: "Construcción", value: "281.4 m²" },
@@ -128,7 +129,21 @@ const amenities = ["Cocina integral", "Jardín", "Paneles solares", "Diseño con
                 {
                   fichaCols.map((c, i) => (
                     <td class:list={["whitespace-nowrap px-6 py-5 text-carbon/85", i === 1 && "font-display text-base font-semibold text-grafito"]}>
-                      {c.value}
+                      {c.download ? (
+                        <a
+                          href={c.download}
+                          download="Ficha-tecnica-OX-Residencial.png"
+                          class="group inline-flex items-center gap-2 font-medium text-verde underline decoration-verde/30 underline-offset-4 transition-colors hover:decoration-verde"
+                        >
+                          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-verde/10 transition-colors group-hover:bg-verde group-hover:text-marfil">
+                            <Download size={14} aria-hidden="true" />
+                          </span>
+                          {c.value}
+                          <span class="sr-only">(descargar imagen PNG)</span>
+                        </a>
+                      ) : (
+                        c.value
+                      )}
                     </td>
                   ))
                 }
