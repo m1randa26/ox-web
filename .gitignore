@@ -1,6 +1,7 @@
 dist/
 .astro/
 .vercel/
+.wrangler/
 node_modules/
 .env
 .env.*

@@ -444,15 +444,15 @@ Instagram/Facebook/WhatsApp: SVG `viewBox="0 0 24 24" fill="currentColor"` (path
 
 ## 11. Arquitectura de la réplica (Astro 6 + Tailwind v4, sin Framer Motion)
 
-**Versiones:** `astro@6.4.8`, `@astrojs/vercel@10`, `tailwindcss@4` + `@tailwindcss/vite`, `@lucide/astro`, `@fontsource/outfit`, `@fontsource/inter`. Node ≥ 22.12. (Astro 7 pide Node ≥ 22.23.4; para subir de versión hay que actualizar Node primero.)
+**Versiones:** `astro@6.4.8` (sitio estático, sin adaptador), `tailwindcss@4` + `@tailwindcss/vite`, `@lucide/astro`, `@fontsource/outfit`, `@fontsource/inter`. Node ≥ 22.12. (Astro 7 pide Node ≥ 22.23.4; para subir de versión hay que actualizar Node primero.)
 
 ```
-astro.config.mjs        site, output "static", adapter Vercel, plugin Tailwind
+astro.config.mjs        site, output "static", plugin Tailwind
 src/
   styles/global.css     tokens, @theme, regla global de bordes, fuentes, animaciones CSS
   layouts/Layout.astro  <head>: título, descripción, OG/Twitter, favicon; quita la clase .no-js
   pages/index.astro     orden de secciones
-  pages/api/contacto.ts POST JSON (único endpoint en servidor: prerender = false)
+  (endpoint del formulario: functions/api/contacto.ts, Pages Function)
   components/
     Header.astro        estado con scroll (data-scrolled) + menú móvil (data-menu-open)
     Hero.astro          video + overlay + chips + CTA
@@ -492,7 +492,8 @@ Valida igual que el cliente, ignora en silencio el honeypot `website` y reenvía
 ### Comandos
 ```
 npm run dev      # http://localhost:4321
-npm run build    # salida en .vercel/output (estático + función)
+npm run build    # salida estática en dist/
+npm run preview:cf  # sitio + función como en Cloudflare Pages (wrangler)
 npm run preview
 ```
 
@@ -560,3 +561,9 @@ Hola, me gustaría agendar una visita a OX Residencial. Estos son mis datos:
 - Si hay errores, se enfoca el primer campo con error. Si el honeypot está lleno, no se abre nada.
 - Además se manda el lead en segundo plano a `/api/contacto` como respaldo (no bloquea ni muestra errores).
 - Nota legal actualizada: "Al enviar, se abrirá WhatsApp con tus datos listos para nuestro equipo de ventas."
+
+
+---
+
+## 14. Hosting: Cloudflare Pages (dic-2026)
+La réplica se publica en **Cloudflare Pages** (plan gratuito): Astro genera un sitio estático en `dist/` y el endpoint del formulario es una **Pages Function** en `functions/api/contacto.ts` (antes `src/pages/api/contacto.ts` con el adaptador de Vercel). Pasos y configuración en [DESPLIEGUE-CLOUDFLARE.md](DESPLIEGUE-CLOUDFLARE.md).
