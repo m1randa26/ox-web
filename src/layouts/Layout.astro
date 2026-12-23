@@ -14,6 +14,11 @@ const og = await getImage({ src: ogImage, format: "webp", width: 2000 });
 const ogUrl = new URL(og.src, Astro.site).href;
 const ogW = String(og.attributes.width ?? ogImage.width);
 const ogH = String(og.attributes.height ?? ogImage.height);
+
+// Google Tag Manager: el contenedor ya incluye Google Analytics 4 (G-0BDFYM5GH1).
+// Solo se carga en el build, para no registrar visitas de `npm run dev`.
+const GTM_ID = "GTM-PZVPZT8X";
+const analytics = import.meta.env.PROD;
 ---
 
 <!doctype html>
@@ -22,6 +27,18 @@ const ogH = String(og.attributes.height ?? ogImage.height);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>document.documentElement.classList.remove("no-js");</script>
+    {
+      analytics && (
+        <script is:inline define:vars={{ GTM_ID }}>
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+          const gtm = document.createElement("script");
+          gtm.async = true;
+          gtm.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+          document.head.appendChild(gtm);
+        </script>
+      )
+    }
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
@@ -42,6 +59,18 @@ const ogH = String(og.attributes.height ?? ogImage.height);
     <link rel="icon" href="/favicon.ico" sizes="256x256" type="image/x-icon" />
   </head>
   <body class="min-h-full antialiased">
+    {
+      analytics && (
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style="display:none;visibility:hidden"
+          />
+        </noscript>
+      )
+    }
     <slot />
   </body>
 </html>
